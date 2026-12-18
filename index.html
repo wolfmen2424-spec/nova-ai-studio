@@ -323,11 +323,10 @@ function draw() {
     g = factor * (g - 128) + 128;
     bl = factor * (bl - 128) + 128;
 
-    const gray = 0.299 * r + 0.587 * g + 0.114 * bl;
-
-    r = gray + (r - gray) * s;
-    g = gray + (g - gray) * s;
-    bl = gray + (bl - gray) * s;
+    const sat = Number(saturate.value) / 100;
+r = gray + (r - gray) * sat;
+g = gray + (g - gray) * sat;
+bl = gray + (bl - gray) * sat;
 
     if (currentFilter === 'grayscale') {
       r = g = bl = gray;
@@ -367,7 +366,7 @@ function rotate() {
 
 function resetPhoto() {
   bright.value = 100;
-  contrast.value = 100;
+  const s = Math.max(0, Number(saturate.value)) / 100;
   saturate.value = 100;
   angle = 0;
   currentFilter = 'none';
