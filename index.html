@@ -144,5 +144,86 @@ a.href=canvas.toDataURL('image/png');
 a.click();
 }
 </script>
-</body>
-</html>
+  <script>
+const upload = document.getElementById('upload');
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+
+const bright = document.getElementById('bright');
+const contrast = document.getElementById('contrast');
+const saturate = document.getElementById('saturate');
+
+let img = new Image();
+let loaded = false;
+let angle = 0;
+let currentFilter = 'none';
+
+upload.addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  img.onload = function() {
+    loaded = true;
+    resetPhoto();
+  };
+
+  img.src = URL.createObjectURL(file);
+});
+
+function draw() {
+  if (!loaded) return;
+
+  const w = img.width;
+  const h = img.height;
+  const sideways = Math.abs(angle % 180) === 90;
+
+  canvas.width = sideways ? h : w;
+  canvas.height = sideways ? w : h;
+
+  ctx.save();
+  ctx.translate(canvas.width / 2, canvas.height / 2);
+  ctx.rotate(angle * Math.PI / 180);
+
+  ctx.filter =
+    'brightness(' + bright.value + '%) ' +
+    'contrast(' + contrast.value + '%) ' +
+    'saturate(' + saturate.value + '%) ' +
+    currentFilter;
+
+  ctx.drawImage(img, -w / 2, -h / 2, w, h);
+  ctx.restore();
+}
+
+bright.addEventListener('input', draw);
+contrast.addEventListener('input', draw);
+saturate.addEventListener('input', draw);
+
+function filter(value) {
+  currentFilter = value;
+  draw();
+}
+
+function rotate() {
+  if (!loaded) return alert('Upload a photo first');
+  angle = (angle + 90) % 360;
+  draw();
+}
+
+function resetPhoto() {
+  bright.value = 100;
+  contrast.value = 100;
+  saturate.value = 100;
+  angle = 0;
+  currentFilter = 'none';
+  draw();
+}
+
+function downloadPhoto() {
+  if (!loaded) return alert('Upload a photo first');
+
+  const a = document.createElement('a');
+  a.download = 'NOVA-Edited-Photo.png';
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+}
+</script>
