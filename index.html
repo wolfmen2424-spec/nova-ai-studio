@@ -1,204 +1,181 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1c">
 <title>NOVA AI STUDIO</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080d1c;color:white;font-family:Arial}
-header{text-align:center;padding:25px;background:#111b35}
-header h1{color:#65cfff;font-size:30px}
-.hero{text-align:center;padding:30px 12px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:15px}
-.tool,.editor{background:#172541;border:1px solid #354c70;border-radius:16px;padding:17px;text-align:center}
-.tool span{font-size:30px}
-.tool h3{font-size:15px}
-.editor{margin:15px;text-align:left}
-button{background:#663cff;color:white;border:0;border-radius:9px;padding:12px;margin:5px}
-input[type=range],input[type=file]{width:100%}
-canvas{max-width:100%;height:auto;display:block;margin:15px auto;border-radius:10px}
-label{display:block;margin-top:15px;color:#bcd5ff}
-footer{text-align:center;padding:25px;color:#aabbd0}
+:root{--bg:#080d1c;--panel:#121d35;--panel2:#182744;--line:#2b4268;--blue:#69d0ff;--purple:#7657ff;--muted:#aebed6;--white:#f7f9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#1c3158 0,#080d1c 45%);color:var(--white);font-family:system-ui,Arial,sans-serif}
+header{padding:25px 16px 20px;text-align:center;background:#101a30;border-bottom:1px solid var(--line);position:relative}
+.brand{font-size:clamp(26px,7vw,40px);font-weight:900;letter-spacing:1px;color:var(--blue);margin:0}
+header p{margin:7px 0 0;color:#dce8fa}
+nav{display:flex;gap:8px;overflow:auto;padding:12px 12px;position:sticky;top:0;background:#080d1cf2;z-index:5;border-bottom:1px solid #253653}
+nav a{white-space:nowrap;text-decoration:none;color:#dce8fa;background:#172541;border:1px solid var(--line);padding:9px 13px;border-radius:30px;font-size:13px}
+main{max-width:1050px;margin:auto;padding:0 12px 35px}
+.hero{text-align:center;padding:28px 10px 16px}.hero h2{font-size:clamp(26px,6vw,40px);margin:0 0 8px}.hero p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.tool{background:linear-gradient(145deg,#1a2b4b,#111c32);border:1px solid var(--line);border-radius:17px;padding:18px 12px;text-align:center;min-height:130px}
+.tool .emoji{font-size:30px}.tool h3{margin:8px 0 4px;font-size:16px}.tool p{margin:0;color:var(--muted);font-size:12px}
+.panel{background:linear-gradient(145deg,#172744,#101a2f);border:1px solid var(--line);border-radius:18px;padding:17px;margin:16px 0;scroll-margin-top:75px}
+h2{font-size:22px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+label{display:block;color:#c9dcf8;font-size:14px;margin:13px 0 6px}
+input,textarea,select{width:100%;background:#091326;color:white;border:1px solid #3b5278;border-radius:10px;padding:11px;font:inherit}
+input[type=range]{padding:0;accent-color:#67caff}input[type=file]{font-size:13px}
+button,.btn{background:linear-gradient(120deg,#684cff,#3c73e8);border:0;color:white;padding:11px 14px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;margin:5px 4px 3px 0}
+button.secondary{background:#263958;border:1px solid #49618a}button:active{transform:scale(.98)}
+.row{display:flex;flex-wrap:wrap;gap:6px}.row button{flex:1}
+canvas,video,audio{max-width:100%;width:100%;border-radius:12px;background:#050914;margin-top:12px}
+canvas{display:block;max-height:520px;object-fit:contain}
+.note{background:#0b1528;border:1px solid #30496f;padding:12px;border-radius:12px;color:#bcd0ed;font-size:13px;line-height:1.55}
+.status{font-size:13px;color:#9edcff;min-height:20px;margin-top:8px}
+footer{text-align:center;color:#91a4c2;padding:25px 12px;font-size:13px}
+.hidden{display:none!important}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.panel{padding:22px}.hero{padding-top:42px}}
 </style>
 </head>
 <body>
-
 <header>
-<h1>✨ NOVA AI STUDIO</h1>
-Your Creative AI World
+  <h1 class="brand">✨ NOVA AI STUDIO</h1>
+  <p>Your Creative AI World</p>
 </header>
-
+<nav>
+  <a href="#tools">Tools</a><a href="#photo">Photo Editor</a><a href="#video">Video Studio</a><a href="#voice">Voice</a><a href="#chat">AI Assistant</a><a href="#pdf">PDF</a>
+</nav>
+<main>
 <section class="hero">
-<h2>Create Without Limits 🚀</h2>
-<p>All your creative tools in one place.</p>
+  <h2>Create Without Limits 🚀</h2>
+  <p>तुमची क्रिएटिव्ह टूल्सची जागा — काही टूल्स थेट तुमच्या फोनवर मोफत चालतात.</p>
 </section>
 
-<div class="grid">
-<div class="tool"><span>🖼️</span><h3>AI Photo Editor</h3>Photo editing</div>
-<div class="tool"><span>🎬</span><h3>AI Video Editor</h3>Video tools</div>
-<div class="tool"><span>🎨</span><h3>Image Generator</h3>Image creation</div>
-<div class="tool"><span>🎙️</span><h3>AI Voice Studio</h3>Voice tools</div>
-<div class="tool"><span>✨</span><h3>Photo Enhancer</h3>Photo quality</div>
-<div class="tool"><span>🤖</span><h3>AI Chatbot</h3>AI assistant</div>
-<div class="tool"><span>✂️</span><h3>Background Remover</h3>Remove background</div>
-<div class="tool"><span>📄</span><h3>PDF Tools</h3>PDF utilities</div>
+<section id="tools" class="grid">
+  <a class="tool" href="#photo" style="text-decoration:none;color:inherit"><div class="emoji">🖼️</div><h3>Photo Editor</h3><p>Brightness, colour, filters</p></a>
+  <a class="tool" href="#video" style="text-decoration:none;color:inherit"><div class="emoji">🎬</div><h3>Video Studio</h3><p>Preview, speed, volume</p></a>
+  <a class="tool" href="#image" style="text-decoration:none;color:inherit"><div class="emoji">🎨</div><h3>Image Generator</h3><p>AI service connection</p></a>
+  <a class="tool" href="#voice" style="text-decoration:none;color:inherit"><div class="emoji">🎙️</div><h3>Voice Studio</h3><p>Text to speech</p></a>
+  <a class="tool" href="#chat" style="text-decoration:none;color:inherit"><div class="emoji">🤖</div><h3>AI Assistant</h3><p>Assistant interface</p></a>
+  <a class="tool" href="#background" style="text-decoration:none;color:inherit"><div class="emoji">✂️</div><h3>Background Remover</h3><p>AI service connection</p></a>
+  <a class="tool" href="#pdf" style="text-decoration:none;color:inherit"><div class="emoji">📄</div><h3>PDF Tools</h3><p>Print or save as PDF</p></a>
+  <a class="tool" href="#about" style="text-decoration:none;color:inherit"><div class="emoji">🌟</div><h3>About NOVA</h3><p>Free creative workspace</p></a>
+</section>
+
+<section class="panel" id="photo">
+<h2>📸 NOVA Photo Editor</h2><p class="sub">फोटो निवडा आणि बदल लगेच पाहा. डाउनलोड केल्यावर edited फोटो फोनमध्ये सेव्ह होईल.</p>
+<label>फोटो अपलोड करा</label><input type="file" id="photoUpload" accept="image/*">
+<canvas id="photoCanvas"></canvas>
+<div id="photoStatus" class="status">आधी फोटो अपलोड करा.</div>
+<label>Brightness <span id="brightVal">100%</span></label><input type="range" id="bright" min="0" max="200" value="100">
+<label>Contrast <span id="contrastVal">100%</span></label><input type="range" id="contrast" min="0" max="200" value="100">
+<label>Saturation <span id="satVal">100%</span></label><input type="range" id="saturate" min="0" max="200" value="100">
+<label>Filters</label><div class="row">
+<button class="secondary" onclick="setFilter('normal')">Normal</button><button class="secondary" onclick="setFilter('mono')">Black & White</button><button class="secondary" onclick="setFilter('vintage')">Vintage</button><button class="secondary" onclick="setFilter('warm')">Warm</button>
 </div>
-
-<section class="editor">
-<h2>📸 NOVA Photo Editor</h2>
-<p>Upload a photo and edit it!</p>
-<input type="file" id="upload" accept="image/*">
-<canvas id="canvas"></canvas>
-
-<label>Brightness</label>
-<input type="range" id="bright" min="50" max="200" value="100">
-
-<label>Contrast</label>
-<input type="range" id="contrast" min="50" max="200" value="100">
-
-<label>Saturation</label>
-<input type="range" id="saturate" min="0" max="200" value="100">
-
-<label>Filters</label>
-<button onclick="filter('none')">Normal</button>
-<button onclick="filter('grayscale')">Black & White</button>
-<button onclick="filter('sepia')">Vintage</button>
-
-<label>Rotate Photo</label>
-<button onclick="rotate()">↻ Rotate</button>
-
-<br>
-<button onclick="downloadPhoto()">⬇ Download Photo</button>
-<button onclick="resetPhoto()">Reset</button>
+<div class="row"><button class="secondary" onclick="rotatePhoto()">↻ Rotate</button><button class="secondary" onclick="flipPhoto()">↔ Flip</button><button class="secondary" onclick="resetPhoto()">Reset</button><button onclick="downloadPhoto()">⬇ Download Photo</button></div>
 </section>
 
-<footer>© 2026 NOVA AI STUDIO ❤️</footer>
+<section class="panel" id="video">
+<h2>🎬 NOVA Video Studio</h2><p class="sub">फोनमधील व्हिडिओ उघडा, preview करा आणि playback speed/volume बदला.</p>
+<label>व्हिडिओ अपलोड करा</label><input id="videoUpload" type="file" accept="video/*">
+<video id="videoPlayer" controls playsinline class="hidden"></video>
+<label>Playback speed</label><select id="videoSpeed"><option value="0.5">0.5x</option><option value="0.75">0.75x</option><option value="1" selected>1x Normal</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
+<label>Volume</label><input id="videoVolume" type="range" min="0" max="100" value="100">
+<div class="row"><button class="secondary" onclick="downloadOriginalVideo()">⬇ Save Original Video</button><button class="secondary" onclick="resetVideo()">Reset</button></div>
+<div id="videoStatus" class="status">टीप: येथे सध्या basic video preview controls आहेत; पूर्ण timeline editing/export साठी स्वतंत्र video engine लागेल.</div>
+</section>
+
+<section class="panel" id="voice">
+<h2>🎙️ NOVA Voice Studio</h2><p class="sub">तुमचा मजकूर फोनच्या उपलब्ध आवाजात ऐका. आवाजांची उपलब्धता browser/device वर अवलंबून असते.</p>
+<textarea id="voiceText" rows="4" placeholder="इथे मराठी, हिंदी किंवा इंग्रजी मजकूर लिहा..."></textarea>
+<label>Voice</label><select id="voiceSelect"><option value="">Default voice</option></select>
+<div class="row"><button onclick="speakText()">▶ Speak</button><button class="secondary" onclick="stopSpeech()">■ Stop</button></div>
+<div id="voiceStatus" class="status"></div>
+</section>
+
+<section class="panel" id="chat">
+<h2>🤖 NOVA AI Assistant</h2><p class="sub">हे सध्या offline demo assistant आहे. खरे AI उत्तर देण्यासाठी सुरक्षित backend आणि AI API जोडावी लागेल.</p>
+<textarea id="chatInput" rows="3" placeholder="NOVA ला काही विचारा..."></textarea>
+<button onclick="demoChat()">Send</button>
+<div id="chatReply" class="note" style="margin-top:10px">नमस्कार! मी NOVA आहे. खाली प्रश्न लिहा.</div>
+</section>
+
+<section class="panel" id="image">
+<h2>🎨 AI Image Generator</h2><p class="sub">Prompt तयार करण्यासाठी जागा. प्रत्यक्ष image generation साठी AI provider/API जोडणे आवश्यक आहे.</p>
+<textarea id="imagePrompt" rows="3" placeholder="उदा. A cinematic futuristic city at night..."></textarea>
+<button class="secondary" onclick="copyPrompt()">Copy Prompt</button>
+<div class="note">सुरक्षितपणे AI जोडण्यासाठी API key वेबसाइटच्या HTML मध्ये ठेवू नका. ती backend/server मध्येच ठेवावी.</div>
+<div id="imageStatus" class="status"></div>
+</section>
+
+<section class="panel" id="background">
+<h2>✂️ Background Remover</h2><p class="sub">Background removal साठी image upload करून external AI service लागेल.</p>
+<input type="file" id="bgUpload" accept="image/*">
+<div id="bgName" class="status">अजून फोटो निवडलेला नाही.</div>
+<div class="note">ही आवृत्ती फोटो निवडते; प्रत्यक्ष background काढण्यासाठी API जोडलेली नाही. त्यामुळे खोटा “remove” result दाखवला जाणार नाही.</div>
+</section>
+
+<section class="panel" id="pdf">
+<h2>📄 PDF Tools</h2><p class="sub">फोनवर मजकूर लिहून Print मधून Save as PDF करू शकता.</p>
+<textarea id="pdfText" rows="5" placeholder="PDF मध्ये हवा असलेला मजकूर लिहा..."></textarea>
+<button onclick="makePDF()">Print / Save as PDF</button>
+<div class="status">Print पर्यायात “Save as PDF” निवडा.</div>
+</section>
+
+<section class="panel" id="about">
+<h2>🌟 About NOVA AI STUDIO</h2>
+<p class="sub">NOVA AI STUDIO ही वैयक्तिक creative tools website आहे. तुमचे फोटो/व्हिडिओ या browser मधेच process होतात; कोणत्याही server वर upload केले जात नाहीत, जोपर्यंत तुम्ही बाह्य service वापरत नाही.</p>
+<div class="note">Free hosting म्हणजे वेबसाइट मोफत प्रकाशित करता येते; पण सर्व AI services, मोठे video processing आणि unlimited generation मोफत मिळतीलच असे नाही.</div>
+</section>
+</main>
+<footer>© 2026 NOVA AI STUDIO · Made with ❤️</footer>
 
 <script>
-const upload = document.getElementById('upload');
-const canvas = document.getElementById('canvas');
-const ctx = canvas.getContext('2d');
-
-const bright = document.getElementById('bright');
-const contrast = document.getElementById('contrast');
-const saturate = document.getElementById('saturate');
-
-let img = new Image();
-let loaded = false;
-let angle = 0;
-let currentFilter = 'none';
-
-upload.addEventListener('change', function(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-
-  img.onload = function() {
-    loaded = true;
-    resetPhoto();
-  };
-  img.src = URL.createObjectURL(file);
+const $=id=>document.getElementById(id);
+let sourceImage=null, photoAngle=0, photoFlip=false, photoFilter='normal', photoUrl=null;
+const pc=$('photoCanvas'), pctx=pc.getContext('2d');
+$('photoUpload').addEventListener('change',e=>{
+ const f=e.target.files[0]; if(!f)return;
+ if(!f.type.startsWith('image/')){alert('कृपया image file निवडा.');return;}
+ if(photoUrl)URL.revokeObjectURL(photoUrl);
+ photoUrl=URL.createObjectURL(f); const im=new Image();
+ im.onload=()=>{sourceImage=im;photoAngle=0;photoFlip=false;resetPhoto();$('photoStatus').textContent='फोटो तयार आहे. स्लायडर हलवून edit करा.'};
+ im.onerror=()=>alert('फोटो उघडता आला नाही.');
+ im.src=photoUrl;
 });
-
-function draw() {
-  if (!loaded) return;
-
-  const scale = Math.min(1, 1200 / Math.max(img.width, img.height));
-  const w = Math.round(img.width * scale);
-  const h = Math.round(img.height * scale);
-
-  const sideways = Math.abs(angle % 180) === 90;
-
-  canvas.width = sideways ? h : w;
-  canvas.height = sideways ? w : h;
-
-  ctx.save();
-  ctx.translate(canvas.width / 2, canvas.height / 2);
-  ctx.rotate(angle * Math.PI / 180);
-  ctx.drawImage(img, -w / 2, -h / 2, w, h);
-  ctx.restore();
-
-  const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  const p = data.data;
-
-  const b = Number(bright.value) / 100;
-  const c = Number(contrast.value) - 100;
-  const s = Number(saturate.value) / 100;
-
-  const factor = (259 * (c + 255)) / (255 * (259 - c));
-
-  for (let i = 0; i < p.length; i += 4) {
-    let r = p[i] * b;
-    let g = p[i + 1] * b;
-    let bl = p[i + 2] * b;
-
-    r = factor * (r - 128) + 128;
-    g = factor * (g - 128) + 128;
-    bl = factor * (bl - 128) + 128;
-
-    const gray = 0.299 * r + 0.587 * g + 0.114 * bl;
-
-    r = gray + (r - gray) * s;
-    g = gray + (g - gray) * s;
-    bl = gray + (bl - gray) * s;
-
-    if (currentFilter === 'grayscale') {
-      r = gray;
-      g = gray;
-      bl = gray;
-    }
-
-    if (currentFilter === 'sepia') {
-      const oldR = r;
-      const oldG = g;
-      const oldB = bl;
-
-      r = 0.393 * oldR + 0.769 * oldG + 0.189 * oldB;
-      g = 0.349 * oldR + 0.686 * oldG + 0.168 * oldB;
-      bl = 0.272 * oldR + 0.534 * oldG + 0.131 * oldB;
-    }
-
-    p[i] = Math.max(0, Math.min(255, r));
-    p[i + 1] = Math.max(0, Math.min(255, g));
-    p[i + 2] = Math.max(0, Math.min(255, bl));
-  }
-
-  ctx.putImageData(data, 0, 0);
+function drawPhoto(){
+ if(!sourceImage)return;
+ const scale=Math.min(1,1600/Math.max(sourceImage.width,sourceImage.height));
+ const w=Math.max(1,Math.round(sourceImage.width*scale)),h=Math.max(1,Math.round(sourceImage.height*scale));
+ const side=Math.abs(photoAngle%180)===90;pc.width=side?h:w;pc.height=side?w:h;
+ pctx.save();pctx.translate(pc.width/2,pc.height/2);pctx.rotate(photoAngle*Math.PI/180);pctx.scale(photoFlip?-1:1,1);
+ pctx.filter=`brightness(${$('bright').value}%) contrast(${$('contrast').value}%) saturate(${$('saturate').value}%) ${photoFilter==='mono'?'grayscale(1)':photoFilter==='vintage'?'sepia(.75) contrast(1.08)':photoFilter==='warm'?'sepia(.22) saturate(1.25)':'none'}`;
+ pctx.drawImage(sourceImage,-w/2,-h/2,w,h);pctx.restore();
+ ['bright','contrast','saturate'].forEach((id,i)=>$(id+'Val').textContent=$(id).value+'%');
 }
+['bright','contrast','saturate'].forEach(id=>$(id).addEventListener('input',drawPhoto));
+function setFilter(f){photoFilter=f;drawPhoto()}
+function rotatePhoto(){if(!sourceImage)return alert('आधी फोटो अपलोड करा.');photoAngle=(photoAngle+90)%360;drawPhoto()}
+function flipPhoto(){if(!sourceImage)return alert('आधी फोटो अपलोड करा.');photoFlip=!photoFlip;drawPhoto()}
+function resetPhoto(){['bright','contrast','saturate'].forEach(id=>$(id).value=100);photoAngle=0;photoFlip=false;photoFilter='normal';drawPhoto()}
+function downloadPhoto(){if(!sourceImage)return alert('आधी फोटो अपलोड करा.');const a=document.createElement('a');a.download='NOVA-Edited-Photo.png';a.href=pc.toDataURL('image/png');a.click()}
 
-[bright, contrast, saturate].forEach(function(slider) {
-  slider.addEventListener('input', draw);
-});
+let videoUrl=null;
+$('videoUpload').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=URL.createObjectURL(f);$('videoPlayer').src=videoUrl;$('videoPlayer').classList.remove('hidden');$('videoStatus').textContent='व्हिडिओ तयार आहे: '+f.name});
+$('videoSpeed').addEventListener('change',e=>$('videoPlayer').playbackRate=Number(e.target.value));
+$('videoVolume').addEventListener('input',e=>$('videoPlayer').volume=Number(e.target.value)/100);
+function downloadOriginalVideo(){if(!videoUrl)return alert('आधी व्हिडिओ अपलोड करा.');const a=document.createElement('a');a.href=videoUrl;a.download='NOVA-Video';a.click()}
+function resetVideo(){ $('videoPlayer').pause();$('videoPlayer').removeAttribute('src');$('videoPlayer').load();$('videoPlayer').classList.add('hidden');$('videoUpload').value='';$('videoSpeed').value=1;$('videoVolume').value=100;if(videoUrl)URL.revokeObjectURL(videoUrl);videoUrl=null;$('videoStatus').textContent='टीप: येथे सध्या basic video preview controls आहेत.'}
 
-function filter(value) {
-  currentFilter = value;
-  draw();
-}
+function loadVoices(){if(!('speechSynthesis'in window)){$('voiceStatus').textContent='या browser मध्ये Text-to-Speech उपलब्ध नाही.';return}const sel=$('voiceSelect'),old=sel.value;sel.innerHTML='<option value="">Default voice</option>';speechSynthesis.getVoices().forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});sel.value=old}
+if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function speakText(){const t=$('voiceText').value.trim();if(!t)return alert('आधी मजकूर लिहा.');if(!('speechSynthesis'in window))return alert('या browser मध्ये voice उपलब्ध नाही.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=speechSynthesis.getVoices();if($('voiceSelect').value!=='')u.voice=v[Number($('voiceSelect').value)];u.rate=1;speechSynthesis.speak(u);$('voiceStatus').textContent='आवाज सुरू आहे.'}
+function stopSpeech(){if('speechSynthesis'in window)speechSynthesis.cancel();$('voiceStatus').textContent='थांबवले.'}
 
-function rotate() {
-  if (!loaded) return alert('Upload a photo first');
-  angle = (angle + 90) % 360;
-  draw();
-}
-
-function resetPhoto() {
-  bright.value = 100;
-  contrast.value = 100;
-  saturate.value = 100;
-  angle = 0;
-  currentFilter = 'none';
-  draw();
-}
-
-function downloadPhoto() {
-  if (!loaded) return alert('Upload a photo first');
-
-  const a = document.createElement('a');
-  a.download = 'NOVA-Edited-Photo.png';
-  a.href = canvas.toDataURL('image/png');
-  a.click();
-}
+function demoChat(){const q=$('chatInput').value.trim();if(!q)return;$('chatReply').textContent='हा NOVA चा demo mode आहे. खरे AI उत्तर मिळवण्यासाठी सुरक्षित backend आणि AI API जोडणे आवश्यक आहे. तुमचा प्रश्न: “'+q+'”';}
+function copyPrompt(){const t=$('imagePrompt').value.trim();if(!t)return alert('आधी prompt लिहा.');if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>$('imageStatus').textContent='Prompt copied!').catch(()=>fallbackCopy(t))}else fallbackCopy(t)}
+function fallbackCopy(t){const x=document.createElement('textarea');x.value=t;document.body.appendChild(x);x.select();document.execCommand('copy');x.remove();$('imageStatus').textContent='Prompt copied!'}
+$('bgUpload').addEventListener('change',e=>{$('bgName').textContent=e.target.files[0]?'निवडलेला फोटो: '+e.target.files[0].name:'अजून फोटो निवडलेला नाही.'});
+function makePDF(){const t=$('pdfText').value.trim();if(!t)return alert('आधी मजकूर लिहा.');const w=window.open('','_blank');if(!w)return alert('Popup allow करा आणि पुन्हा प्रयत्न करा.');w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>NOVA PDF</title><style>body{font-family:Arial;padding:30px;white-space:pre-wrap;line-height:1.6}</style></head><body></body></html>');w.document.body.textContent=t;w.document.close();w.focus();setTimeout(()=>w.print(),400)}
 </script>
-
 </body>
-</html>
+  </html>
